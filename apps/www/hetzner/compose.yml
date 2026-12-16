@@ -17,11 +17,11 @@ name: nuved-website
 
 services:
   nuved-website:
-    # The multi-arch index of the official nginx:1.31.9-alpine, by digest (the same one the box's edge
-    # runs). nginxinc/nginx-unprivileged stops at 1.31.7, which lacks the try_files/alias fix of 1.31.9.
+    # The multi-arch index of the official nginx:1.31.11-alpine, by digest (the same one the box's edge
+    # runs since 2026-12-16; six security fixes over 1.31.9). nginxinc/nginx-unprivileged stops at 1.31.7, which lacks the try_files/alias fix of 1.31.9.
     # The official image writes its pid to /run and its temp folders to /var/cache/nginx, so both are
     # tmpfs owned by 101 (below); user 101 and listen 8080 stay as they were.
-    image: nginx:1.31.9-alpine@sha256:90b6bd2aec278b16b98221d64deb1d6d35d164567f507ab0716e6053878315aa
+    image: nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     container_name: nuved-website
     restart: unless-stopped
     user: "101:101"
